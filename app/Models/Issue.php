@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Issue extends Model
 {
+    protected $fillable = ['title', 'description', 'status'];
+
     public function project(): BelongsTo {
         return $this->belongsTo(Project::class);
     }
