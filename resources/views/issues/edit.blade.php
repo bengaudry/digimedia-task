@@ -4,7 +4,7 @@
 
     <h1>Edit an issue</h1>
 
-    <form method="POST" action="{{ route('issues.store', $project_id) }}">
+    <form method="POST" action="{{ route('issues.store', $issue->project_id) }}">
         @csrf
         @method('PUT')
 
