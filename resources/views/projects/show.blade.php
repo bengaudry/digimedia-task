@@ -19,6 +19,22 @@
             <li>
                 <span>{{ $issue->title }}</span>
                 <p>{{ $issue->description }}</p>
+
+                <form method="POST" action="{{ route('issues.update', $issue->id) }}">
+                    @csrf
+                    @method('PUT')
+
+                    <input type="hidden" name="title" value="{{ $issue->title }}" />
+                    <input type="hidden" name="description" value="{{ $issue->description }}" />
+
+                    @if($issue->status === 'open')
+                        <input type="hidden" name="status" value="closed" />
+                        <button type="submit">Close issue</button>
+                    @else
+                        <input type="hidden" name="status" value="open" />
+                        <button type="submit">Reopen issue</button>
+                    @endif
+                </form>
             </li>
         @empty
             <li>No issues in this project.</li>
