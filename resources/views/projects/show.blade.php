@@ -20,6 +20,14 @@
                 <span>{{ $issue->title }}</span>
                 <p>{{ $issue->description }}</p>
 
+                <a href="{{ route('issues.edit', $issue->id) }}">Edit issue</a>
+
+                <form method="POST" action="{{ route('issues.destroy', $issue->id) }}">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit">Delete issue</button>
+                </form>
+
                 <form method="POST" action="{{ route('issues.update', $issue->id) }}">
                     @csrf
                     @method('PUT')

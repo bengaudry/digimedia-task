@@ -4,7 +4,7 @@
 
     <h1>Edit an issue</h1>
 
-    <form method="POST" action="{{ route('issues.store', $issue->project_id) }}">
+    <form method="POST" action="{{ route('issues.update', $issue->id) }}">
         @csrf
         @method('PUT')
 
@@ -12,6 +12,7 @@
         <br />
         <textarea name="description" placeholder="Description of the issue" maxlength="65535">{{ $issue->description }}</textarea>
         <br />
+        <input type="hidden" name="status" value="{{ $issue->status }}" />
 
         <button type="submit">Edit issue</button>
     </form>
