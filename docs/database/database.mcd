@@ -1,0 +1,4 @@
+PROJECT: id, name, description, created_at, updated_at
+ISSUE: id, title, description, status, created_at, updated_at
+
+INCLUDES, 11 PROJECT, ON ISSUE
