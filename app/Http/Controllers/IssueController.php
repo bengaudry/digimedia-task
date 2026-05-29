@@ -11,9 +11,10 @@ class IssueController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(int $project_id)
     {
-        //
+        Project::findOrFail($project_id);
+        return view('issues.create', compact('project_id'));
     }
 
     /**
@@ -26,13 +27,14 @@ class IssueController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|min:3|max:255',
             'description' => 'nullable|string|max:65535',
+            'status' => 'required|string|in:open,closed',
         ]);
 
         $validated['project_id'] = $project_id; // add the id to the object
 
         Issue::create($validated);
 
-        return redirect()->route('projects.show', $project_id);
+        return redirect()->route('project.show', $project_id);
     }
 
     /**
