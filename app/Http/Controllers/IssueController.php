@@ -25,7 +25,7 @@ class IssueController extends Controller
 
         $validated = $request->validate([
             'title' => 'required|string|min:3|max:255',
-            'description' => 'nullable|string|max:65,535',
+            'description' => 'nullable|string|max:65535',
         ]);
 
         $validated['project_id'] = $project_id; // add the id to the object
@@ -49,7 +49,17 @@ class IssueController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $issue = Issue::findOrFail($id);
+
+        $validated = $request->validate([
+            'title' => 'required|string|min:3|max:255',
+            'description' => 'nullable|string|max:65535',
+            'status' => 'required|in:open,closed'
+        ]);
+
+        $issue->update($validated);
+
+        return redirect()->route('project.show', $issue->project_id)->with('success', 'The issue was updated successfully.');
     }
 
     /**
@@ -57,6 +67,10 @@ class IssueController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $issue = Issue::findOrFail($id);
+        $project_id = $issue->project_id;
+        $issue->delete();
+
+        return redirect()->route('project.show', $project_id)->with('success', 'The issue was deleted successfully.');
     }
 }
