@@ -9,14 +9,6 @@ use Illuminate\Http\Request;
 class IssueController extends Controller
 {
     /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
      * Show the form for creating a new resource.
      */
     public function create()
@@ -41,14 +33,6 @@ class IssueController extends Controller
         Issue::create($validated);
 
         return redirect()->route('projects.show', $project_id);
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
     }
 
     /**
