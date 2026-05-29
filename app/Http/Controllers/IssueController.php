@@ -27,9 +27,9 @@ class IssueController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|min:3|max:255',
             'description' => 'nullable|string|max:65535',
-            'status' => 'required|string|in:open,closed',
         ]);
 
+        $validated['status'] = 'open';
         $validated['project_id'] = $project_id; // add the id to the object
 
         Issue::create($validated);
