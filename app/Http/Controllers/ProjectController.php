@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use \App\Models\Project;
 
 class ProjectController extends Controller
 {
@@ -11,7 +12,8 @@ class ProjectController extends Controller
      */
     public function index()
     {
-        //
+        $projects = Project::all();
+        return view('projects.index', compact('projects'));
     }
 
     /**
@@ -19,7 +21,7 @@ class ProjectController extends Controller
      */
     public function create()
     {
-        //
+        return view('projects.create');
     }
 
     /**
@@ -27,7 +29,14 @@ class ProjectController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string|min:3|max:255',
+            'description' => 'nullable|string|max:65535',
+        ]);
+
+        Project::create($validated);
+
+        return redirect()->route('project.index')->with('success', 'Project created successfully.');
     }
 
     /**
@@ -35,7 +44,9 @@ class ProjectController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $project = Project::findOrFail($id);
+        $issues = $project->issues;
+        return view('projects.show', compact('project', 'issues'));
     }
 
     /**
@@ -43,7 +54,8 @@ class ProjectController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $project = Project::findOrFail($id);
+        return view('projects.edit', compact('project'));
     }
 
     /**
@@ -51,7 +63,16 @@ class ProjectController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $project = Project::findOrFail($id);
+
+        $validated = $request->validate([
+            'name' => 'required|string|min:3|max:255',
+            'description' => 'nullable|string|max:65535',
+        ]);
+
+        $project->update($validated);
+
+        return redirect()->route('project.show', $id)->with('success', 'Project updated successfully.');
     }
 
     /**
@@ -59,6 +80,9 @@ class ProjectController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $project = Project::findOrFail($id);
+        $project->delete();
+
+        return redirect()->route('project.index')->with('success', 'Project deleted successfully.');
     }
 }
