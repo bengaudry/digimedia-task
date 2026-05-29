@@ -40,7 +40,8 @@ class IssueController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $issue = Issue::findOrFail($id);
+        return view('issues.edit', compact('issue'));
     }
 
     /**
