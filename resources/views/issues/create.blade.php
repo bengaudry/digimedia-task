@@ -7,8 +7,8 @@
     <form method="POST" action="{{ route('issues.store', $project_id) }}">
         @csrf
 
-        <input name="title" type="text" placeholder="Title of the issue" required minlength="3" maxlength="255" />
-        <br />
+        <x-input name="title" type="text" label="Title of the issue" placeholder="Issue #1 : Security breach in input validation" required minlength="3"
+                 maxlength="255"/>
         <textarea name="description" placeholder="Description of the issue" maxlength="65535"></textarea>
         <br />
 

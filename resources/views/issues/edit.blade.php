@@ -8,8 +8,8 @@
         @csrf
         @method('PUT')
 
-        <input name="title" type="text" placeholder="Title of the issue" required minlength="3" maxlength="255" value="{{ $issue->title }}" />
-        <br />
+        <x-input name="title" type="text" label="Title of the issue" placeholder="Issue #1" required minlength="3"
+                 maxlength="255" value="{{ $issue->title }}"/>
         <textarea name="description" placeholder="Description of the issue" maxlength="65535">{{ $issue->description }}</textarea>
         <br />
         <input type="hidden" name="status" value="{{ $issue->status }}" />

@@ -7,10 +7,10 @@
     <form method="POST" action="{{ route('project.store') }}">
         @csrf
 
-        <input name="name" type="text" placeholder="Name of the project" required minlength="3" maxlength="255" />
-        <br />
+        <x-input name="name" type="text" label="Name of the project" placeholder="Laravel website" required
+                 minlength="3" maxlength="255"/>
         <textarea name="description" placeholder="Description of the project" maxlength="65535"></textarea>
-        <br />
+        <br/>
 
         <x-cta type="submit">Create project</x-cta>
     </form>

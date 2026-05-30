@@ -1,0 +1,13 @@
+@props(['label' => null, 'name' => null, 'required' => false])
+
+<div class="flex flex-col gap-1 max-w-sm mt-4">
+    @if($label)
+        <label for="{{ $name }}" class="font-semibold">
+            {{ $label }}
+            @if($required)
+                <span class="text-red-500">*</span>
+            @endif
+        </label>
+    @endif
+    <input {{ $attributes->merge(['class' => 'border border-neutral-300 rounded-lg px-6 py-3']) }} />
+</div>
