@@ -7,7 +7,7 @@
         <x-cta href="{{ route('project.create') }}">Create project</x-cta>
     </header>
 
-    <ul>
+    <ul class="flex flex-col gap-2">
         @forelse($projects as $project)
             <li>
                 <a href="{{ route('project.show', $project) }}"
