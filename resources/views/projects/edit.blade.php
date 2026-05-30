@@ -10,10 +10,10 @@
 
         <x-input name="name" type="text" label="Name of the project" placeholder="Laravel website" required
                  minlength="3" maxlength="255" value="{{ $project->name }}"/>
-        <textarea name="description" placeholder="Description of the project" maxlength="65535">{{ $project->description }}</textarea>
-        <br />
+        <x-textarea name="description" label="Description of the project" placeholder="This projects aims at ..."
+                    maxlength="65535">{{ $project->description }}</x-textarea>
 
-        <x-cta type="submit">Save changes</x-cta>
+        <x-cta type="submit" class="mt-4">Save changes</x-cta>
     </form>
 
 @endsection

@@ -10,11 +10,10 @@
 
         <x-input name="title" type="text" label="Title of the issue" placeholder="Issue #1" required minlength="3"
                  maxlength="255" value="{{ $issue->title }}"/>
-        <textarea name="description" placeholder="Description of the issue" maxlength="65535">{{ $issue->description }}</textarea>
-        <br />
+        <x-textarea name="description" label="Description of the issue" placeholder="The issue was found at ..." maxlength="65535">{{ $issue->description }}</x-textarea>
         <input type="hidden" name="status" value="{{ $issue->status }}" />
 
-        <x-cta type="submit">Edit issue</x-cta>
+        <x-cta type="submit" class="mt-4">Edit issue</x-cta>
     </form>
 
 @endsection

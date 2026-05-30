@@ -9,10 +9,10 @@
 
         <x-input name="name" type="text" label="Name of the project" placeholder="Laravel website" required
                  minlength="3" maxlength="255"/>
-        <textarea name="description" placeholder="Description of the project" maxlength="65535"></textarea>
-        <br/>
+        <x-textarea name="description" label="Description of the project" placeholder="This projects aims at ..."
+                    maxlength="65535"></x-textarea>
 
-        <x-cta type="submit">Create project</x-cta>
+        <x-cta type="submit" class="mt-4">Create project</x-cta>
     </form>
 
 @endsection

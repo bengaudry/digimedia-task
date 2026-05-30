@@ -2,7 +2,7 @@
 
 @section('content')
 
-    <header class="mb-12">
+    <header class="mb-6">
         <div class="mb-2">
             <x-h1>{{ $project->name }}</x-h1>
             <p class="text-neutral-500 text-lg max-w-lg">{{ $project->description }}</p>
@@ -24,7 +24,7 @@
     <x-cta class="w-full text-center max-w-sm" href="{{ route('issue.create', $project->id) }}">Create issue</x-cta>
     <ul class="my-2 flex flex-col gap-2 w-full max-w-sm">
         @forelse($issues as $issue)
-            <li class="border border-neutral-300 rounded-lg p-4 mb-4">
+            <li class="border border-neutral-300 rounded-lg p-4">
 
                 <header class="flex flex-row items-center justify-between">
                     <span class="font-semibold text-lg">{{ $issue->title }}</span>

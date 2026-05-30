@@ -9,5 +9,5 @@
             @endif
         </label>
     @endif
-    <input {{ $attributes->merge(['class' => 'border border-neutral-300 rounded-lg px-6 py-3']) }} />
+    <input id="{{ $name }}" name="{{ $name }}" {{ $attributes->merge(['class' => 'border border-neutral-300 rounded-lg px-6 py-3']) }} />
 </div>
