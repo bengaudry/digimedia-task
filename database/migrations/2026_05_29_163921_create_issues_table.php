@@ -16,7 +16,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->string('title');
-            $table->text('description');
+            $table->text('description')->nullable();
             $table->enum('status', ['open', 'closed'])->default('open');
 
             $table->foreignId('project_id')->constrained("projects")->cascadeOnDelete();
