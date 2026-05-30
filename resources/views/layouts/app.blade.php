@@ -11,7 +11,7 @@
 
 <body>
 
-<main>
+<main class="container mx-auto p-4">
     @yield('content')
 </main>
 
