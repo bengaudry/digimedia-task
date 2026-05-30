@@ -11,11 +11,11 @@ $variantClass = $styles[$variant] ?? $styles['primary'];
 @endphp
 
 @if($href)
-    <a {{ $attributes->merge(['href' => $href, 'class' => "inline-block px-4 py-2 rounded-lg hover:opacity-80 transition-opacity $variantClass"]) }}>
+    <a {{ $attributes->merge(['href' => $href, 'class' => "select-none inline-block px-4 py-2 rounded-lg hover:opacity-80 transition-opacity $variantClass"]) }}>
         {{ $slot }}
     </a>
 @else
-    <button {{ $attributes->merge(['type' => 'submit', 'class' => "px-4 py-2 rounded-lg hover:opacity-80 transition-opacity $variantClass"]) }}>
+    <button {{ $attributes->merge(['type' => 'submit', 'class' => "select-none px-4 py-2 rounded-lg hover:opacity-80 transition-opacity $variantClass"]) }}>
         {{ $slot }}
     </button>
 @endif

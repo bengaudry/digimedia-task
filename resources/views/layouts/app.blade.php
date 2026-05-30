@@ -11,7 +11,7 @@
 
 <body>
 
-<main class="container mx-auto p-4">
+<main class="w-md mx-auto px-4 py-8">
     @yield('content')
 </main>
 

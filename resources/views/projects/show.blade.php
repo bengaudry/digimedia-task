@@ -21,8 +21,8 @@
 
     <h3 class="font-semibold text-2xl mb-2">Issues</h3>
 
-    <x-cta class="w-full text-center max-w-sm" href="{{ route('issue.create', $project->id) }}">Create issue</x-cta>
-    <ul class="my-2 flex flex-col gap-2 w-full max-w-sm">
+    <x-cta class="w-full text-center max-w-md" href="{{ route('issue.create', $project->id) }}">Create issue</x-cta>
+    <ul class="my-2 flex flex-col gap-2 w-full max-w-md">
         @forelse($issues as $issue)
             <li class="border border-neutral-300 rounded-lg p-4">
 

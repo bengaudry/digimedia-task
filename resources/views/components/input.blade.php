@@ -1,6 +1,6 @@
 @props(['label' => null, 'name' => null, 'required' => false])
 
-<div class="flex flex-col gap-1 max-w-sm mt-4">
+<div class="flex flex-col gap-1 max-w-md mt-4">
     @if($label)
         <label for="{{ $name }}" class="font-semibold">
             {{ $label }}
