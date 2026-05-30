@@ -11,7 +11,20 @@
 
 <body>
 
+
 <main class="w-md mx-auto px-4 py-8">
+    @if(session('success'))
+        <div class="w-full max-w-md px-8 py-4 mb-6 bg-green-100 border border-green-400 text-green-700 rounded-lg">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="w-full max-w-md px-8 py-4 mb-6 bg-green-100 border border-red-400 text-red-700 rounded-lg">
+            {{ session('error') }}
+        </div>
+    @endif
+
     @yield('content')
 </main>
 
