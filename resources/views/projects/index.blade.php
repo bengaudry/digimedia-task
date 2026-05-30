@@ -2,7 +2,7 @@
 
 @section('content')
 
-    <h1>Projects</h1>
+    <x-h1>Projects</x-h1>
 
     <x-cta href="{{ route('project.create') }}">Create project</x-cta>
 

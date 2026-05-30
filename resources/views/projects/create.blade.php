@@ -2,7 +2,7 @@
 
 @section('content')
 
-    <h1>Create a new project</h1>
+    <x-h1>Create a new project</x-h1>
 
     <form method="POST" action="{{ route('project.store') }}">
         @csrf

@@ -2,8 +2,8 @@
 
 @section('content')
 
-    <h1>{{ $project->name }}</h1>
-    <p>{{ $project->title }}</p>
+    <x-h1>{{ $project->name }}</x-h1>
+    <p>{{ $project->description }}</p>
 
     <x-cta href="{{ route('project.edit', $project->id) }}" variant="secondary">Edit project</x-cta>
     <x-cta href="{{ route('issue.create', $project->id) }}">Create issue</x-cta>

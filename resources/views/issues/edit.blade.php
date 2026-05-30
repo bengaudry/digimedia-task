@@ -2,7 +2,7 @@
 
 @section('content')
 
-    <h1>Edit an issue</h1>
+    <x-h1>Edit an issue</x-h1>
 
     <form method="POST" action="{{ route('issues.update', $issue->id) }}">
         @csrf
