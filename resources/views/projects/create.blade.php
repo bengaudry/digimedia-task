@@ -12,7 +12,7 @@
         <textarea name="description" placeholder="Description of the project" maxlength="65535"></textarea>
         <br />
 
-        <button type="submit">Create project</button>
+        <x-cta type="submit">Create project</x-cta>
     </form>
 
 @endsection

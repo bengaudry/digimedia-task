@@ -13,7 +13,7 @@
         <textarea name="description" placeholder="Description of the project" maxlength="65535">{{ $project->description }}</textarea>
         <br />
 
-        <button type="submit">Save changes</button>
+        <x-cta type="submit">Save changes</x-cta>
     </form>
 
 @endsection

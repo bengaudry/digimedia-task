@@ -4,7 +4,7 @@
 
     <h1>Projects</h1>
 
-    <a href="{{ route('project.create') }}">Create project</a>
+    <x-cta href="{{ route('project.create') }}">Create project</x-cta>
 
     <ul>
         @forelse($projects as $project)

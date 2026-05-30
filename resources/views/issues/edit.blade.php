@@ -14,7 +14,7 @@
         <br />
         <input type="hidden" name="status" value="{{ $issue->status }}" />
 
-        <button type="submit">Edit issue</button>
+        <x-cta type="submit">Edit issue</x-cta>
     </form>
 
 @endsection
