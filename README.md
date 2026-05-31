@@ -3,7 +3,7 @@
 ## Overview
 
 This project is a simple Project/Issue CRUD app to manage projects, by adding issues and closing / reopening them if needed.
-
+You can find the answers I gave to the technical skills test in TASK.md.
 
 ## Technologies
 
