@@ -2,8 +2,9 @@
 
 ## Overview
 
-This project is a simple Project/Issue CRUD app to manage projects, by adding issues and closing / reopening them if needed.
-You can find the answers I gave to the technical skills test in TASK.md.
+This project is a small CRUD web application built with Laravel and MySQL, allowing users to manage projects and their associated issues. Users can create and organize projects, attach issues to them, and track their status by closing or reopening them as needed.
+
+You can find the answers I gave to the technical skills test in `TASK.md`.
 
 ## Technologies
 
