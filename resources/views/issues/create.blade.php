@@ -2,6 +2,7 @@
 
 @section('content')
 
+    <x-back href="{{ route('project.show', $project_id) }}" />
     <x-h1>Create a new issue</x-h1>
 
     <form method="POST" action="{{ route('issues.store', $project_id) }}">

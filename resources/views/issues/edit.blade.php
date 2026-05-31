@@ -2,6 +2,7 @@
 
 @section('content')
 
+    <x-back href="{{ route('project.show', $issue->project_id) }}" />
     <x-h1>Edit an issue</x-h1>
 
     <form method="POST" action="{{ route('issues.update', $issue->id) }}">

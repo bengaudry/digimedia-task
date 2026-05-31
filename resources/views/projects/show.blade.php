@@ -2,6 +2,8 @@
 
 @section('content')
 
+    <x-back/>
+
     <header class="mb-6">
         <div class="mb-2">
             <x-h1>{{ $project->name }}</x-h1>
