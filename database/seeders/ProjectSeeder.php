@@ -13,10 +13,10 @@ class ProjectSeeder extends Seeder
      */
     public function run(): void
     {
-        $projects = Project::factory()->count(5)->create();
+        $projects = Project::factory()->count(15)->create();
 
         $projects->each(function (Project $project) {
-            Issue::factory()->count(fake()->numberBetween(0, 5))->create(['project_id' => $project->id]);
+            Issue::factory()->count(fake()->numberBetween(0, 25))->create(['project_id' => $project->id]);
         });
     }
 }
