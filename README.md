@@ -1,13 +1,40 @@
 # Practical Task
 
+## Overview
+
+This project is a simple Project/Issue CRUD app to manage projects, by adding issues and closing / reopening them if needed.
+
+
+## Technologies
+
+- PHP
+- Laravel
+- Eloquent
+- MySQL
+- Docker
+- Vite
+- TailwindCSS
+
+
+## Features
+
+- List / Create / Edit / Delete projects
+- Associate new issues with projects
+- See / Edit / Delete issues associated with projects
+- Close / Reopen issues
+
+
+## Prerequisites
+
+To run this project, you only need Docker.
+
+
 ## Run the project
 
-First you need to generate the key for Laravel, and give permissions to the storage folder:
+First you need to create a local .env file. To do this you can run the following command in the project's directory : 
 
 ```bash
-docker compose exec app php artisan key:generate
-docker compose exec app chmod -R 775 storage bootstrap/cache
-docker compose exec app chown -R www-data:www-data storage bootstrap/cache
+cp .env.example .env
 ```
 
 Start the container with the following command:
@@ -16,13 +43,21 @@ Start the container with the following command:
 docker compose up
 ```
 
-Then, when the container has started correctly, you need to run the migrations :
+Then you need to generate the key for Laravel, and give permissions to the storage folder:
+
+```bash
+docker compose exec app php artisan key:generate
+docker compose exec app chmod -R 775 storage bootstrap/cache
+docker compose exec app chown -R www-data:www-data storage bootstrap/cache
+```
+
+Then, when the container has started correctly, you need to run the migrations and seed the database :
 
 ```bash
 docker compose exec app php artisan migrate --seed --force
 ```
 
-After that, you can access the project on http://localhost:8080
+After that, you can access the project at http://localhost:8080.
 
 
 ## Testing
@@ -63,7 +98,7 @@ docker compose exec app php artisan test
 
 ![Database schemas](./docs/database/database.svg)
 
-### Relationnal schema
+### Relational schema
 
 **PROJECT** (**id**, name, description, created_at, updated_at)
 
