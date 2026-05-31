@@ -45,7 +45,7 @@ class ProjectController extends Controller
     public function show(string $id)
     {
         $project = Project::findOrFail($id);
-        $issues = $project->issues;
+        $issues = $project->issues()->paginate(10);
         return view('projects.show', compact('project', 'issues'));
     }
 

@@ -69,4 +69,8 @@
         @endforelse
     </ul>
 
+    <div class="mt-4">
+        {{ $issues->links('pagination::tailwind') }}
+    </div>
+
 @endsection
