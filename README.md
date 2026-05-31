@@ -34,6 +34,31 @@ docker compose exec app php artisan test
 ```
 
 
+## Routes
+
+### Projects
+
+| Method | Route | Controller | Action | Name |
+|--------|-------|-----------|--------|------|
+| GET | `/` | ProjectController | index | project.index |
+| GET | `/projects/create` | ProjectController | create | project.create |
+| POST | `/projects` | ProjectController | store | project.store |
+| GET | `/projects/{id}` | ProjectController | show | project.show |
+| GET | `/projects/{id}/edit` | ProjectController | edit | project.edit |
+| PUT | `/projects/{id}` | ProjectController | update | project.update |
+| DELETE | `/projects/{id}` | ProjectController | destroy | project.destroy |
+
+### Issues
+
+| Method | Route | Controller | Action | Name |
+|--------|-------|-----------|--------|------|
+| GET | `/projects/{project_id}/issues/new` | IssueController | create | issue.create |
+| POST | `/projects/{project_id}/issues` | IssueController | store | issues.store |
+| GET | `/issues/{id}/edit` | IssueController | edit | issues.edit |
+| PUT | `/issues/{id}` | IssueController | update | issues.update |
+| DELETE | `/issues/{id}` | IssueController | destroy | issues.destroy |
+
+
 ## Database schemas
 
 ![Database schemas](./docs/database/database.svg)
