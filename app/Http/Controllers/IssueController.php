@@ -30,7 +30,7 @@ class IssueController extends Controller
         ]);
 
         $validated['status'] = 'open';
-        $validated['project_id'] = $project_id; // add the id to the object
+        $validated['project_id'] = $project_id; // add the project id to the object
 
         Issue::create($validated);
 
