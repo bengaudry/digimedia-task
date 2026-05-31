@@ -43,3 +43,28 @@ docker compose exec app php artisan test
 **PROJECT** (**id**, name, description, created_at, updated_at)
 
 **ISSUE** (**id**, project_id, title, description, status, created_at, updated_at)
+
+
+## Screenshots
+
+### Projects list
+![Projects list](./docs/screenshots/projects-list.png)
+![Projects pagination](./docs/screenshots/projects-pagination.png)
+
+### Create project
+![Create project](./docs/screenshots/project-create.png)
+![Create project with errors](./docs/screenshots/project-create-error.png)
+
+### Edit project
+![Edit project](./docs/screenshots/project-edit.png)
+
+### Project details with issues
+![Project details with issues](./docs/screenshots/project-details.png)
+![Pagination system for issues](./docs/screenshots/project-pagination.png)
+
+### Create issue
+![Create issue](./docs/screenshots/issue-create.png)
+
+### Edit issue
+![Edit issue](./docs/screenshots/issue-edit.png)
+![Success message after editing issue](./docs/screenshots/issue-edit-success.png)
