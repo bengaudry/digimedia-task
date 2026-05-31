@@ -22,4 +22,8 @@
         @endforelse
     </ul>
 
+    <div class="mt-4">
+        {{ $projects->links('pagination::tailwind') }}
+    </div>
+
 @endsection
