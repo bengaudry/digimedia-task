@@ -101,8 +101,14 @@ docker compose exec app php artisan test
 ### Relational schema
 
 **PROJECT** (**id**, name, description, created_at, updated_at)
+<br/>
+<u>Primary key :</u> **id**
 
-**ISSUE** (**id**, project_id, title, description, status, created_at, updated_at)
+**ISSUE** (**id**, *#project_id*, title, description, status, created_at, updated_at)
+<br/>
+<u>Primary key :</u> **id**
+<br/>
+<u>Secondary key :</u> *#project_id* references field **id** of relation **PROJECT**
 
 
 ## Screenshots
