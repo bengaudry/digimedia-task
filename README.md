@@ -23,3 +23,23 @@ docker compose exec app php artisan migrate --seed --force
 ```
 
 After that, you can access the project on http://localhost:8080
+
+
+## Testing
+
+To run the tests, you can use the following command:
+
+```bash
+docker compose exec app php artisan test
+```
+
+
+## Database schemas
+
+![Database schemas](./docs/database/database.svg)
+
+### Relationnal schema
+
+**PROJECT** (**id**, name, description, created_at, updated_at)
+
+**ISSUE** (**id**, project_id, title, description, status, created_at, updated_at)
